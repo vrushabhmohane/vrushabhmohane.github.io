@@ -5,76 +5,163 @@ import './styles.css'
 const GITHUB = 'https://github.com/vrushabhmohane'
 const LINKEDIN = 'https://www.linkedin.com/in/vrushabh-mohane-bb14141a0/'
 
-const skillGroups = [
-  { title: 'Data Engineering', items: ['PySpark', 'Apache Spark', 'Databricks', 'Delta Lake', 'ETL / ELT'] },
-  { title: 'Warehousing & SQL', items: ['Snowflake', 'SQL', 'Data Modelling', 'PostgreSQL', 'MicroStrategy'] },
-  { title: 'Cloud & Platforms', items: ['AWS', 'Azure', 'S3', 'ADLS Gen2', 'Linux'] },
-  { title: 'Automation & AI', items: ['Python', 'Airflow', 'Generative AI', 'Git', 'Jenkins', 'Docker', 'Shell'] },
-]
-
-const experience = [
-  { role: 'Senior Data Engineer / Technical Consultant', company: 'Infocepts', period: 'Current', detail: 'Working across data engineering initiatives with Databricks and Snowflake, including notebook development, transformations, testing, release coordination and automation.' },
-  { role: 'Data Engineering & Technical Operations', company: 'Infocepts', period: 'Earlier responsibilities', detail: 'Experience spanning ETL development, data quality, 24×7 workflow monitoring, migration support and operational automation across enterprise data environments.' },
+const skills = [
+  'Databricks', 'Apache Spark', 'PySpark', 'Snowflake', 'SQL',
+  'Python', 'Delta Lake', 'ETL / ELT', 'Apache Airflow',
+  'AWS', 'Azure', 'Data Migration', 'Data Quality', 'Git'
 ]
 
 const projects = [
-  { title: 'Airflow AI Log Intelligence', category: 'Observability · Automation', description: 'A proof of concept that collects workflow logs through the Airflow API, identifies long-running tasks and classifies failures using configurable patterns.', stack: ['Apache Airflow', 'Python', 'REST API', 'SQL'] },
-  { title: 'Databricks Data Engineering', category: 'Data Platform · Lakehouse', description: 'Notebook-driven engineering patterns covering ingestion, transformation, validation and Delta Lake-based processing.', stack: ['Databricks', 'PySpark', 'Delta Lake', 'SQL'] },
-  { title: 'ETL Migration Automation', category: 'Migration · Engineering', description: 'Python utilities supporting migration of legacy ETL assets and folder structures from Windows conventions to Linux-friendly layouts.', stack: ['Python', 'Pentaho Kettle', 'Linux', 'Bash'], outcome: '21 of 25 EMEA Windows-based Kettle processes converted for Linux migration.' },
-  { title: 'Snowflake Data Solutions', category: 'Warehousing · Analytics', description: 'Warehouse development and data validation involving SQL transformations, views, schema changes and release coordination.', stack: ['Snowflake', 'SQL', 'Data Modelling', 'Git'] },
-  { title: 'Jira & Slack Workflow Automation', category: 'Operations · Integration', description: 'Operational workflow automation connecting ticket handling and team notifications to reduce manual coordination.', stack: ['Python', 'Jira', 'Slack', 'REST API'] },
+  {
+    number: '01',
+    name: 'Airflow AI Log Monitoring POC',
+    type: 'AUTOMATION · OBSERVABILITY',
+    description: 'Built a proof of concept to collect Airflow task logs through the API, persist execution details, and identify long-running or failed tasks using configurable patterns.',
+    tags: ['Apache Airflow', 'Python', 'REST API', 'SQL']
+  },
+  {
+    number: '02',
+    name: 'Databricks & Snowflake Data Engineering',
+    type: 'DATA ENGINEERING · CLOUD',
+    description: 'Worked on data engineering enhancements across Databricks and Snowflake, including notebook development, validation, SQL changes, and release coordination.',
+    tags: ['Databricks', 'PySpark', 'Snowflake', 'Delta Lake']
+  },
+  {
+    number: '03',
+    name: 'Pentaho Kettle Windows-to-Linux Migration',
+    type: 'MIGRATION · ETL',
+    description: 'Supported migration of Kettle jobs and transformations to Linux, including path standardization, environment updates, folder restructuring, and automation scripts.',
+    tags: ['Pentaho Kettle', 'Python', 'Linux', 'Shell']
+  },
+  {
+    number: '04',
+    name: 'Jira & Slack Workflow Automation',
+    type: 'PROCESS AUTOMATION',
+    description: 'Created workflow automation to streamline ticket handling and team notifications, reducing repetitive monitoring effort and improving operational visibility.',
+    tags: ['Python', 'Jira', 'Slack', 'Automation']
+  }
 ]
 
-const achievements = [
-  { value: '85%', title: 'Reduction in migration time', detail: 'Automation impact highlighted by the Director, Technical Consulting, in a LinkedIn recommendation.' },
-  { value: '21 / 25', title: 'ETL processes migrated', detail: 'EMEA Windows-based Kettle processes converted for Linux migration.' },
-  { value: '~30%', title: 'Operational efficiency improvement', detail: 'Reported improvement from Jira workflow automation.' },
+const certifications = [
+  { name: 'Databricks Certified Data Engineer Professional', issuer: 'Databricks', date: 'Jan 2026', featured: true },
+  { name: 'Databricks Certified Generative AI Engineer Associate', issuer: 'Databricks', date: 'Jan 2026', featured: true },
+  { name: 'Databricks Certified Data Engineer Associate', issuer: 'Databricks', date: 'Jan 2026', featured: true },
+  { name: 'Apache Spark Core APIs', issuer: 'TrendyTech — Big Data by Sumit Mittal', date: 'May 2024' },
+  { name: 'Distributed Processing Fundamentals', issuer: 'TrendyTech — Big Data by Sumit Mittal', date: 'May 2024' },
+  { name: 'Distributed Storage and Data Lake', issuer: 'TrendyTech — Big Data by Sumit Mittal', date: 'May 2024' },
+  { name: 'Big Data — The Big Picture', issuer: 'TrendyTech — Big Data by Sumit Mittal', date: 'May 2024' }
 ]
 
-const honors = [
-  { title: 'The Super Squad', organization: 'Infocepts', date: 'January 2026' },
-  { title: 'Dominator Performer', organization: 'Infocepts', date: 'October 2024' },
-  { title: 'The Dream Team', organization: 'Infocepts', date: 'April 2024' },
-  { title: 'Most Admired Bootcamper', organization: 'Infocepts', date: 'July 2022' },
-  { title: 'National-level Karate Gold Medalist', organization: 'WFSKO', date: 'Karate recognition' },
+const awards = [
+  { name: 'The Super Squad', issuer: 'Infocepts', date: 'Jan 2026' },
+  { name: 'Dominator Performer', issuer: 'Infocepts', date: 'Oct 2024' },
+  { name: 'The Dream Team', issuer: 'Infocepts', date: 'Apr 2024' }
 ]
 
-const recommendations = [
-  { name: 'Saurabh Verma', role: 'Engineering Lead · Qualtrics', date: 'January 30, 2026', quote: '“Vrushabh developed an automation script that really made a difference — it cut down the manual effort and sped up the entire migration process.”', focus: 'Technical skills, positive attitude and problem-solving.' },
-  { name: 'Kenyon Porter', role: 'Senior Development Manager · Qualtrics', date: 'January 28, 2026', quote: '“He quickly made a significant impact on our team... His ability to deliver results consistently made him an invaluable asset.”', focus: 'Adaptability, dependability and proactive execution.' },
-  { name: 'Pavithra Balakrishnan', role: 'Director, Technical Consulting · Professional Services', date: 'December 28, 2025', quote: '“One of the biggest successes he had was in creating an automation code that reduced our migration time by 85%.”', focus: 'Technical expertise, diligence, testing and migration ownership.' },
-]
-
-function SectionTitle({ kicker, title, description }) {
-  return <div className="section-title"><span className="kicker">{kicker}</span><h2>{title}</h2>{description && <p>{description}</p>}</div>
+function Arrow() {
+  return <span aria-hidden="true">↗</span>
 }
 
 function App() {
-  const [menuOpen, setMenuOpen] = React.useState(false)
-  const links = [['about', 'About'], ['experience', 'Experience'], ['skills', 'Skills'], ['projects', 'Projects'], ['recognition', 'Recognition'], ['recommendations', 'Recommendations']]
-  return <>
-    <header className="header"><a className="wordmark" href="#home">VM<span>.</span></a><button className="menu-button" onClick={() => setMenuOpen(v => !v)} aria-label="Toggle navigation">{menuOpen ? 'Close' : 'Menu'}</button><nav className={menuOpen ? 'navigation open' : 'navigation'}>{links.map(([id, label]) => <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>{label}</a>)}<a className="nav-cta" href="#contact" onClick={() => setMenuOpen(false)}>Contact ↗</a></nav></header>
-    <main>
-      <section className="hero wrap" id="home"><div className="hero-content"><span className="eyebrow"><i/> DATA ENGINEER · TECHNICAL CONSULTANT</span><h1>Vrushabh Mohane<span className="period">.</span></h1><h2>Building reliable data platforms and intelligent automation.</h2><p>I work across Databricks, Snowflake, Python and cloud technologies to build, transform and improve data solutions.</p><div className="hero-tags">{['Databricks', 'Snowflake', 'PySpark', 'Python', 'SQL'].map(x => <span key={x}>{x}</span>)}</div><div className="hero-links"><a className="primary-link" href="#projects">Explore selected work <span>↗</span></a><a href={LINKEDIN} target="_blank" rel="noreferrer">LinkedIn ↗</a><a href={GITHUB} target="_blank" rel="noreferrer">GitHub ↗</a></div><div className="hero-meta"><span>NAGPUR, INDIA</span><span>DATA ENGINEERING · CLOUD · AI</span></div></div><aside className="hero-note"><span className="note-label">HOW I APPROACH ENGINEERING</span><p>Understand the data.<br/>Build with intent.<br/><strong>Deliver with reliability.</strong></p><div className="note-rule"/><span className="note-foot">DATA · SYSTEMS · AUTOMATION</span></aside></section>
+  return (
+    <div className="site-shell">
+      <header className="topbar">
+        <a className="brand" href="#home">VM<span>.</span></a>
+        <nav>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#work">Work</a>
+          <a href="#certifications">Certifications</a>
+          <a href="#contact" className="nav-contact">Let's talk <Arrow /></a>
+        </nav>
+      </header>
 
-      <section className="section wrap" id="about"><SectionTitle kicker="01 / ABOUT" title="Engineering with a practical mindset." description="A little about the person behind the pipelines."/><div className="about-layout"><p className="about-lead">I work at the intersection of <strong>data engineering, analytics and automation</strong> — helping turn raw information into reliable, useful data products.</p><div className="about-copy"><p>My experience spans ETL development, production monitoring, data quality, migration and modern lakehouse and warehouse platforms. I've worked with teams to build dependable workflows, troubleshoot pipeline issues and automate repetitive engineering tasks.</p><p>I'm especially interested in scalable Spark workloads, strong data foundations and practical applications of AI in data operations.</p><a className="text-link" href={LINKEDIN} target="_blank" rel="noreferrer">More about my professional journey ↗</a></div></div></section>
+      <main>
+        <section className="hero section-wrap" id="home">
+          <div className="hero-copy">
+            <p className="eyebrow"><span className="pulse" /> DATA ENGINEER · TECHNICAL CONSULTANT</p>
+            <h1>Building data<br /><em>that moves</em><br />business forward.</h1>
+            <p className="hero-intro">I'm Vrushabh Mohane — a data engineering professional working across Databricks, Snowflake, cloud platforms, and automation. I turn complex data workflows into dependable, scalable solutions.</p>
+            <div className="hero-actions">
+              <a className="button button-primary" href="#work">Explore my work <Arrow /></a>
+              <a className="button button-ghost" href={LINKEDIN} target="_blank" rel="noreferrer">LinkedIn <Arrow /></a>
+            </div>
+          </div>
+          <div className="hero-visual" aria-label="Decorative data visualization">
+            <div className="orbit orbit-one"></div><div className="orbit orbit-two"></div>
+            <div className="core-card">
+              <div className="core-top"><span>DATA / SYSTEMS</span><span>01—04</span></div>
+              <div className="data-mark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div className="core-bottom"><strong>From raw data</strong><span>to meaningful outcomes.</span></div>
+            </div>
+            <div className="float-chip chip-a">✳ Spark</div>
+            <div className="float-chip chip-b">▦ Databricks</div>
+            <div className="float-chip chip-c">⌁ Snowflake</div>
+          </div>
+          <div className="hero-foot"><span>BASED IN NAGPUR, INDIA</span><span>SCROLL TO EXPLORE ↓</span></div>
+        </section>
 
-      <section className="section wrap" id="experience"><SectionTitle kicker="02 / EXPERIENCE" title="Where I've added value." description="A career shaped by engineering, operations and continuous improvement."/><div className="experience-list">{experience.map((item, i) => <article className="experience-item" key={item.role}><span className="item-index">0{i + 1}</span><div><div className="item-meta">{item.company}<span>{item.period}</span></div><h3>{item.role}</h3><p>{item.detail}</p></div></article>)}</div></section>
+        <section className="intro-strip">
+          <div className="section-wrap strip-inner">
+            <span className="strip-label">MY FOCUS</span>
+            <p>Reliable pipelines. Thoughtful engineering. <strong>Useful data.</strong></p>
+          </div>
+        </section>
 
-      <section className="section wrap" id="skills"><SectionTitle kicker="03 / TOOLKIT" title="Tools I work with." description="A focused toolkit for building, moving and managing data."/><div className="skill-list">{skillGroups.map((group, i) => <article className="skill-row" key={group.title}><span className="item-index">0{i + 1}</span><h3>{group.title}</h3><div className="skill-items">{group.items.map(item => <span key={item}>{item}</span>)}</div></article>)}</div></section>
+        <section className="section-wrap content-section" id="about">
+          <div className="section-heading"><p className="eyebrow">01 / ABOUT</p><h2>Engineering with<br /><em>the bigger picture</em> in mind.</h2></div>
+          <div className="about-content">
+            <p className="large-copy">I work at the intersection of data engineering and practical problem-solving — building, improving, and supporting data workflows that teams can trust.</p>
+            <p>My experience spans ETL development, data quality, platform operations, migration, and modern cloud data engineering. I enjoy understanding how data moves from source systems to analytics, and finding ways to make that journey more efficient and observable.</p>
+            <div className="about-links"><a href={GITHUB} target="_blank" rel="noreferrer">GitHub <Arrow /></a><a href={LINKEDIN} target="_blank" rel="noreferrer">LinkedIn <Arrow /></a></div>
+          </div>
+        </section>
 
-      <section className="section wrap" id="projects"><SectionTitle kicker="04 / SELECTED WORK" title="Projects & engineering work." description="A selection of technical work and concepts that reflect how I approach data problems. Client-specific details are intentionally excluded."/><div className="project-list">{projects.map((p, i) => <article className="project-row" key={p.title}><span className="item-index">0{i + 1}</span><div className="project-main"><span className="project-category">{p.category}</span><h3>{p.title}</h3><p>{p.description}</p>{p.outcome && <p className="project-outcome">{p.outcome}</p>}<div className="project-tags">{p.stack.map(t => <span key={t}>{t}</span>)}</div></div><span className="project-arrow">↗</span></article>)}</div></section>
+        <section className="section-wrap content-section skills-section" id="skills">
+          <div className="section-heading"><p className="eyebrow">02 / TOOLKIT</p><h2>Tools of the<br /><em>trade.</em></h2></div>
+          <div className="skills-content">
+            <p className="section-note">Technologies I use to build, transform, orchestrate, and operate data platforms.</p>
+            <div className="skill-grid">{skills.map((skill, i) => <div className="skill-item" key={skill}><span>0{i + 1}</span>{skill}<b>↗</b></div>)}</div>
+          </div>
+        </section>
 
-      <section className="section wrap" id="recognition"><SectionTitle kicker="05 / IMPACT & RECOGNITION" title="Outcomes that speak." description="Selected contributions, achievements and recognition across engineering and beyond."/><div className="achievement-grid">{achievements.map(a => <article className="achievement" key={a.title}><strong>{a.value}</strong><h3>{a.title}</h3><p>{a.detail}</p></article>)}</div><div className="honors-heading"><span className="kicker">HONORS & AWARDS</span><h3>Recognition along the way</h3></div><div className="honors-list">{honors.map((h, i) => <article className="honor-row" key={h.title}><span className="item-index">0{i + 1}</span><div><h4>{h.title}</h4><p>{h.organization}</p></div><time>{h.date}</time></article>)}</div><p className="small-note">Karate achievement details and award dates can be expanded with supporting certificates or links.</p></section>
+        <section className="work-section" id="work">
+          <div className="section-wrap content-section">
+            <div className="section-heading"><p className="eyebrow">03 / SELECTED WORK</p><h2>Problems worth<br /><em>solving.</em></h2></div>
+            <div className="project-list">{projects.map(project => (
+              <article className="project" key={project.number}>
+                <span className="project-number">{project.number}</span>
+                <div className="project-main"><p className="eyebrow">{project.type}</p><h3>{project.name}</h3><p>{project.description}</p><div className="tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div>
+                <span className="project-arrow">↗</span>
+              </article>
+            ))}</div>
+          </div>
+        </section>
 
-      <section className="section wrap" id="certifications"><SectionTitle kicker="06 / CERTIFICATIONS" title="Learning that compounds." description="Building depth in modern data platforms and expanding into emerging technologies."/><div className="cert-list"><article className="cert-row"><span className="cert-symbol">✳</span><div><span className="project-category">DATABRICKS</span><h3>Databricks Certified Data Engineer Associate</h3><p>Data engineering foundations, platform concepts and pipeline development.</p></div><span className="verified">✓</span></article><article className="cert-row"><span className="cert-symbol">✳</span><div><span className="project-category">DATABRICKS</span><h3>Databricks Certified Generative AI Associate</h3><p>Foundational knowledge of generative AI concepts and applications.</p></div><span className="verified">✓</span></article></div><p className="small-note">Only certifications confirmed in the current portfolio are listed. Additional credentials can be added with their exact titles and verification links.</p></section>
+        <section className="section-wrap content-section" id="certifications">
+          <div className="section-heading"><p className="eyebrow">04 / CREDENTIALS</p><h2>Learning. Building.<br /><em>Getting better.</em></h2><p className="section-note">Selected certifications and technical learning relevant to my data engineering journey.</p></div>
+          <div className="credentials-content">
+            <div className="featured-label">DATABRICKS CERTIFICATIONS <span>01 — 03</span></div>
+            {certifications.filter(c => c.featured).map((c, i) => <article className="credential featured-credential" key={c.name}><span className="credential-index">0{i + 1}</span><div><h3>{c.name}</h3><p>{c.issuer}</p></div><time>{c.date}</time></article>)}
+            <div className="featured-label secondary-label">ADDITIONAL TECHNICAL LEARNING <span>04 — 07</span></div>
+            {certifications.filter(c => !c.featured).map(c => <article className="credential" key={c.name}><span className="credential-dot"></span><div><h3>{c.name}</h3><p>{c.issuer}</p></div><time>{c.date}</time></article>)}
+            <div className="awards-block"><div className="featured-label">AWARDS & RECOGNITION</div><div className="award-grid">{awards.map(a => <article className="award-card" key={a.name}><span>✳</span><h3>{a.name}</h3><p>{a.issuer} · {a.date}</p></article>)}</div></div>
+          </div>
+        </section>
 
-      <section className="section wrap" id="recommendations"><SectionTitle kicker="07 / RECOMMENDATIONS" title="What colleagues say." description="A few words from people I've had the opportunity to work with."/><div className="recommendation-grid">{recommendations.map((r, i) => <article className="recommendation" key={r.name}><span className="quote-mark">“</span><p className="quote">{r.quote}</p><div className="recommendation-bottom"><div><h3>{r.name}</h3><p>{r.role}</p><span>{r.date}</span></div><a href={LINKEDIN} target="_blank" rel="noreferrer" aria-label={`View ${r.name}'s recommendation on LinkedIn`}>↗</a></div><div className="recommendation-focus">Recognized for: {r.focus}</div></article>)}</div><a className="text-link" href={LINKEDIN} target="_blank" rel="noreferrer">Read recommendations on LinkedIn ↗</a></section>
+        <section className="contact-section" id="contact">
+          <div className="section-wrap contact-inner">
+            <p className="eyebrow">05 / GET IN TOUCH</p>
+            <h2>Have a data challenge?<br /><em>Let's talk.</em></h2>
+            <p>I'm always open to discussing data engineering, cloud platforms, automation, and interesting opportunities.</p>
+            <div className="contact-actions"><a className="button button-primary" href="mailto:ADD_YOUR_EMAIL_HERE">Email me <Arrow /></a><a className="button button-ghost" href={LINKEDIN} target="_blank" rel="noreferrer">Connect on LinkedIn <Arrow /></a></div>
+          </div>
+        </section>
+      </main>
 
-      <section className="contact" id="contact"><div className="wrap contact-inner"><span className="kicker">08 / GET IN TOUCH</span><h2>Have a data challenge<br/>in mind? <span>Let's talk.</span></h2><p>I'm always happy to connect with people building thoughtful data products, solving engineering challenges or exploring new ideas.</p><div className="hero-links contact-links"><a className="primary-link" href={LINKEDIN} target="_blank" rel="noreferrer">Connect on LinkedIn ↗</a><a href={GITHUB} target="_blank" rel="noreferrer">GitHub ↗</a></div></div></section>
-    </main>
-    <footer className="footer wrap"><span>© {new Date().getFullYear()} Vrushabh Mohane</span><span>Built with curiosity and clean code.</span><a href="#home">Back to top ↑</a></footer>
-  </>
+      <footer className="footer section-wrap"><a className="brand" href="#home">VM<span>.</span></a><span>© {new Date().getFullYear()} Vrushabh Mohane</span><a href="#home">BACK TO TOP ↑</a></footer>
+    </div>
+  )
 }
 
 createRoot(document.getElementById('root')).render(<React.StrictMode><App /></React.StrictMode>)
