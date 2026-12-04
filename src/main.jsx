@@ -6,9 +6,24 @@ const GITHUB = 'https://github.com/vrushabhmohane'
 const LINKEDIN = 'https://www.linkedin.com/in/vrushabh-mohane-bb14141a0/'
 
 const skills = [
-  'Databricks', 'Apache Spark', 'PySpark', 'Snowflake', 'SQL',
-  'Python', 'Delta Lake', 'ETL / ELT', 'Apache Airflow',
-  'AWS', 'Azure', 'Data Migration', 'Data Quality', 'Git'
+  'Databricks', 'Apache Spark', 'PySpark', 'Snowflake', 'SQL', 'Python',
+  'Delta Lake', 'ETL / ELT', 'Apache Airflow', 'AWS', 'Azure',
+  'Data Migration', 'Data Quality', 'Git', 'Linux', 'Jira & Slack Automation'
+]
+
+const experience = [
+  {
+    period: 'CURRENT',
+    company: 'INFOCEPTS',
+    role: 'Senior Data Engineer / Technical Consultant',
+    description: 'Working across data engineering initiatives with Databricks and Snowflake, including notebook development, transformations, data validation, SQL enhancements, and release coordination.'
+  },
+  {
+    period: 'EARLIER RESPONSIBILITIES',
+    company: 'INFOCEPTS',
+    role: 'Data Engineering & Technical Operations',
+    description: 'Experience spanning ETL development, data quality, 24×7 workflow monitoring, migration support, production issue resolution, and operational automation across enterprise data environments.'
+  }
 ]
 
 const projects = [
@@ -55,11 +70,46 @@ const certifications = [
 const awards = [
   { name: 'The Super Squad', issuer: 'Infocepts', date: 'Jan 2026' },
   { name: 'Dominator Performer', issuer: 'Infocepts', date: 'Oct 2024' },
-  { name: 'The Dream Team', issuer: 'Infocepts', date: 'Apr 2024' }
+  { name: 'The Dream Team', issuer: 'Infocepts', date: 'Apr 2024' },
+  { name: 'National-level Karate Gold Medalist', issuer: 'WSKO', date: 'Karate recognition' }
+]
+
+const recommendations = [
+  {
+    quote: 'Vrushabh developed an automation script that really made a difference — it cut down the manual effort and sped up the entire migration process.',
+    name: 'Saurabh Verma',
+    role: 'Engineering Lead · Qualitics',
+    date: 'January 30, 2026',
+    note: 'Technical skills, positive attitude and problem-solving.'
+  },
+  {
+    quote: 'He quickly made a significant impact on our team... His ability to deliver results consistently made him an invaluable asset.',
+    name: 'Kenyon Porter',
+    role: 'Senior Development Manager · Qualitics',
+    date: 'January 28, 2026',
+    note: 'Adaptability, dependability and proactive execution.'
+  },
+  {
+    quote: 'One of the biggest successes he had was in creating an automation code that reduced our migration time by 85%.',
+    name: 'Pavithra Balakrishnan',
+    role: 'Director, Technical Consulting · Professional Services',
+    date: 'December 28, 2025',
+    note: 'Technical expertise, diligence, testing and migration ownership.'
+  }
 ]
 
 function Arrow() {
   return <span aria-hidden="true">↗</span>
+}
+
+function SectionHeading({ number, label, title, subtitle }) {
+  return (
+    <div className="section-heading">
+      <p className="eyebrow">{number} / {label}</p>
+      <h2>{title}</h2>
+      {subtitle && <p className="section-subtitle">{subtitle}</p>}
+    </div>
+  )
 }
 
 function App() {
@@ -67,12 +117,14 @@ function App() {
     <div className="site-shell">
       <header className="topbar">
         <a className="brand" href="#home">VM<span>.</span></a>
-        <nav>
+        <nav aria-label="Main navigation">
           <a href="#about">About</a>
+          <a href="#experience">Experience</a>
           <a href="#skills">Skills</a>
-          <a href="#work">Work</a>
-          <a href="#certifications">Certifications</a>
-          <a href="#contact" className="nav-contact">Let's talk <Arrow /></a>
+          <a href="#work">Projects</a>
+          <a href="#recognition">Recognition</a>
+          <a href="#recommendations">Recommendations</a>
+          <a className="nav-contact" href="#contact">Contact <Arrow /></a>
         </nav>
       </header>
 
@@ -80,86 +132,99 @@ function App() {
         <section className="hero section-wrap" id="home">
           <div className="hero-copy">
             <p className="eyebrow"><span className="pulse" /> DATA ENGINEER · TECHNICAL CONSULTANT</p>
-            <h1>Building data<br /><em>that moves</em><br />business forward.</h1>
+            <h1>Building reliable<br /><em>data platforms</em><br />and intelligent automation.</h1>
             <p className="hero-intro">I'm Vrushabh Mohane — a data engineering professional working across Databricks, Snowflake, cloud platforms, and automation. I turn complex data workflows into dependable, scalable solutions.</p>
+            <div className="hero-tags"><span>Databricks</span><span>Snowflake</span><span>PySpark</span><span>Python</span><span>SQL</span></div>
             <div className="hero-actions">
-              <a className="button button-primary" href="#work">Explore my work <Arrow /></a>
-              <a className="button button-ghost" href={LINKEDIN} target="_blank" rel="noreferrer">LinkedIn <Arrow /></a>
+              <a className="button button-primary" href="#work">Explore selected work <Arrow /></a>
+              <a className="text-link" href={LINKEDIN} target="_blank" rel="noreferrer">LinkedIn <Arrow /></a>
+              <a className="text-link" href={GITHUB} target="_blank" rel="noreferrer">GitHub <Arrow /></a>
             </div>
           </div>
-          <div className="hero-visual" aria-label="Decorative data visualization">
-            <div className="orbit orbit-one"></div><div className="orbit orbit-two"></div>
-            <div className="core-card">
-              <div className="core-top"><span>DATA / SYSTEMS</span><span>01—04</span></div>
-              <div className="data-mark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-              <div className="core-bottom"><strong>From raw data</strong><span>to meaningful outcomes.</span></div>
-            </div>
-            <div className="float-chip chip-a">✳ Spark</div>
-            <div className="float-chip chip-b">▦ Databricks</div>
-            <div className="float-chip chip-c">⌁ Snowflake</div>
-          </div>
-          <div className="hero-foot"><span>BASED IN NAGPUR, INDIA</span><span>SCROLL TO EXPLORE ↓</span></div>
+          <aside className="hero-card">
+            <p className="eyebrow">HOW I APPROACH ENGINEERING</p>
+            <p>Understand the data.<br />Build with intent.<br /><em>Deliver with reliability.</em></p>
+            <div className="hero-card-foot">DATA · SYSTEMS · AUTOMATION</div>
+          </aside>
+          <div className="hero-foot"><span>NAGPUR, INDIA</span><span>DATA ENGINEERING · CLOUD · AI</span></div>
         </section>
 
         <section className="intro-strip">
-          <div className="section-wrap strip-inner">
-            <span className="strip-label">MY FOCUS</span>
-            <p>Reliable pipelines. Thoughtful engineering. <strong>Useful data.</strong></p>
-          </div>
+          <div className="section-wrap strip-inner"><span className="strip-label">MY FOCUS</span><p>Reliable pipelines. Thoughtful engineering. <strong>Useful data.</strong></p></div>
         </section>
 
         <section className="section-wrap content-section" id="about">
-          <div className="section-heading"><p className="eyebrow">01 / ABOUT</p><h2>Engineering with<br /><em>the bigger picture</em> in mind.</h2></div>
+          <SectionHeading number="01" label="ABOUT" title={<>Engineering with a<br /><em>practical mindset.</em></>} subtitle="A little about the person behind the pipelines." />
           <div className="about-content">
-            <p className="large-copy">I work at the intersection of data engineering and practical problem-solving — building, improving, and supporting data workflows that teams can trust.</p>
-            <p>My experience spans ETL development, data quality, platform operations, migration, and modern cloud data engineering. I enjoy understanding how data moves from source systems to analytics, and finding ways to make that journey more efficient and observable.</p>
-            <div className="about-links"><a href={GITHUB} target="_blank" rel="noreferrer">GitHub <Arrow /></a><a href={LINKEDIN} target="_blank" rel="noreferrer">LinkedIn <Arrow /></a></div>
+            <p className="large-copy">I work at the intersection of data engineering, analytics and automation — helping turn raw information into reliable, useful data products.</p>
+            <div>
+              <p>My experience spans ETL development, production monitoring, data quality, migration and modern lakehouse and warehouse platforms. I've worked with teams to build dependable workflows, troubleshoot pipeline issues and automate repetitive engineering tasks.</p>
+              <p>I'm especially interested in scalable Spark workloads, strong data foundations and practical applications of AI in data operations.</p>
+              <div className="about-links"><a href={GITHUB} target="_blank" rel="noreferrer">Explore GitHub <Arrow /></a><a href={LINKEDIN} target="_blank" rel="noreferrer">Professional profile <Arrow /></a></div>
+            </div>
+          </div>
+        </section>
+
+        <section className="section-wrap content-section" id="experience">
+          <SectionHeading number="02" label="EXPERIENCE" title={<>Where I've<br /><em>added value.</em></>} subtitle="A career shaped by engineering, operations and continuous improvement." />
+          <div className="experience-list">
+            {experience.map((item, i) => <article className="experience-item" key={item.role}>
+              <span className="item-number">0{i + 1}</span>
+              <div><p className="eyebrow">{item.company} <span className="muted-label">{item.period}</span></p><h3>{item.role}</h3><p>{item.description}</p></div>
+            </article>)}
           </div>
         </section>
 
         <section className="section-wrap content-section skills-section" id="skills">
-          <div className="section-heading"><p className="eyebrow">02 / TOOLKIT</p><h2>Tools of the<br /><em>trade.</em></h2></div>
-          <div className="skills-content">
-            <p className="section-note">Technologies I use to build, transform, orchestrate, and operate data platforms.</p>
-            <div className="skill-grid">{skills.map((skill, i) => <div className="skill-item" key={skill}><span>0{i + 1}</span>{skill}<b>↗</b></div>)}</div>
+          <SectionHeading number="03" label="TOOLKIT" title={<>Tools of the<br /><em>trade.</em></>} />
+          <div className="skills-content"><p className="section-note">Technologies I use to build, transform, orchestrate, and operate data platforms.</p>
+            <div className="skill-grid">{skills.map((skill, i) => <div className="skill-item" key={skill}><span>{String(i + 1).padStart(2, '0')}</span>{skill}<b>↗</b></div>)}</div>
           </div>
         </section>
 
         <section className="work-section" id="work">
           <div className="section-wrap content-section">
-            <div className="section-heading"><p className="eyebrow">03 / SELECTED WORK</p><h2>Problems worth<br /><em>solving.</em></h2></div>
-            <div className="project-list">{projects.map(project => (
-              <article className="project" key={project.number}>
-                <span className="project-number">{project.number}</span>
-                <div className="project-main"><p className="eyebrow">{project.type}</p><h3>{project.name}</h3><p>{project.description}</p><div className="tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div>
-                <span className="project-arrow">↗</span>
-              </article>
-            ))}</div>
+            <SectionHeading number="04" label="SELECTED WORK" title={<>Problems worth<br /><em>solving.</em></>} />
+            <div className="project-list">{projects.map(project => <article className="project" key={project.number}>
+              <span className="project-number">{project.number}</span>
+              <div className="project-main"><p className="eyebrow">{project.type}</p><h3>{project.name}</h3><p>{project.description}</p><div className="tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div>
+              <span className="project-arrow">↗</span>
+            </article>)}</div>
           </div>
         </section>
 
-        <section className="section-wrap content-section" id="certifications">
-          <div className="section-heading"><p className="eyebrow">04 / CREDENTIALS</p><h2>Learning. Building.<br /><em>Getting better.</em></h2><p className="section-note">Selected certifications and technical learning relevant to my data engineering journey.</p></div>
-          <div className="credentials-content">
-            <div className="featured-label">DATABRICKS CERTIFICATIONS <span>01 — 03</span></div>
-            {certifications.filter(c => c.featured).map((c, i) => <article className="credential featured-credential" key={c.name}><span className="credential-index">0{i + 1}</span><div><h3>{c.name}</h3><p>{c.issuer}</p></div><time>{c.date}</time></article>)}
-            <div className="featured-label secondary-label">ADDITIONAL TECHNICAL LEARNING <span>04 — 07</span></div>
-            {certifications.filter(c => !c.featured).map(c => <article className="credential" key={c.name}><span className="credential-dot"></span><div><h3>{c.name}</h3><p>{c.issuer}</p></div><time>{c.date}</time></article>)}
-            <div className="awards-block"><div className="featured-label">AWARDS & RECOGNITION</div><div className="award-grid">{awards.map(a => <article className="award-card" key={a.name}><span>✳</span><h3>{a.name}</h3><p>{a.issuer} · {a.date}</p></article>)}</div></div>
+        <section className="section-wrap content-section" id="recognition">
+          <SectionHeading number="05" label="RECOGNITION & CERTIFICATIONS" title={<>Learning that<br /><em>keeps compounding.</em></>} subtitle="Credentials, team recognition and achievements along the way." />
+          <div className="recognition-layout">
+            <div className="credentials-content">
+              <div className="eyebrow list-label">DATABRICKS CERTIFICATIONS</div>
+              {certifications.filter(c => c.featured).map((c, i) => <article className="credential" key={c.name}><span className="credential-index">0{i + 1}</span><div><h3>{c.name}</h3><p>{c.issuer}</p></div><time>{c.date}</time></article>)}
+              <div className="eyebrow list-label extra-label">ADDITIONAL TECHNICAL LEARNING</div>
+              {certifications.filter(c => !c.featured).map((c, i) => <article className="credential compact-credential" key={c.name}><span className="credential-dot"></span><div><h3>{c.name}</h3><p>{c.issuer}</p></div><time>{c.date}</time></article>)}
+            </div>
+            <div className="awards-block"><div className="eyebrow list-label">AWARDS & ACHIEVEMENTS</div><div className="award-grid">{awards.map(a => <article className="award-card" key={a.name}><span>✳</span><h3>{a.name}</h3><p>{a.issuer} · {a.date}</p></article>)}</div></div>
           </div>
+        </section>
+
+        <section className="section-wrap content-section recommendations-section" id="recommendations">
+          <SectionHeading number="06" label="RECOMMENDATIONS" title={<>What colleagues<br /><em>say about working with me.</em></>} subtitle="A few words from people I've had the opportunity to work with." />
+          <div className="recommendation-grid">{recommendations.map(r => <article className="recommendation-card" key={r.name}>
+            <span className="quote-mark">“</span><blockquote>{r.quote}</blockquote><div className="recommendation-person"><strong>{r.name}</strong><span>{r.role}</span><time>{r.date}</time></div><p className="recommendation-note">Recognized for: {r.note}</p>
+          </article>)}</div>
+          <a className="text-link recommendation-link" href={`${LINKEDIN}/details/recommendations/`} target="_blank" rel="noreferrer">Read recommendations on LinkedIn <Arrow /></a>
         </section>
 
         <section className="contact-section" id="contact">
           <div className="section-wrap contact-inner">
-            <p className="eyebrow">05 / GET IN TOUCH</p>
-            <h2>Have a data challenge?<br /><em>Let's talk.</em></h2>
-            <p>I'm always open to discussing data engineering, cloud platforms, automation, and interesting opportunities.</p>
-            <div className="contact-actions"><a className="button button-primary" href="mailto:ADD_YOUR_EMAIL_HERE">Email me <Arrow /></a><a className="button button-ghost" href={LINKEDIN} target="_blank" rel="noreferrer">Connect on LinkedIn <Arrow /></a></div>
+            <p className="eyebrow">07 / GET IN TOUCH</p>
+            <h2>Have a data challenge<br />in mind? <em>Let's talk.</em></h2>
+            <p>I'm always happy to connect with people building thoughtful data products, solving engineering challenges or exploring new ideas.</p>
+            <div className="contact-actions"><a className="button button-primary" href={LINKEDIN} target="_blank" rel="noreferrer">Connect on LinkedIn <Arrow /></a><a className="text-link" href={GITHUB} target="_blank" rel="noreferrer">GitHub <Arrow /></a></div>
           </div>
         </section>
       </main>
 
-      <footer className="footer section-wrap"><a className="brand" href="#home">VM<span>.</span></a><span>© {new Date().getFullYear()} Vrushabh Mohane</span><a href="#home">BACK TO TOP ↑</a></footer>
+      <footer className="footer section-wrap"><a className="brand" href="#home">VM<span>.</span></a><span>© {new Date().getFullYear()} Vrushabh Mohane</span><span>Built with curiosity and clean code.</span><a href="#home">BACK TO TOP ↑</a></footer>
     </div>
   )
 }
